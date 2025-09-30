@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مشروع تعليمي - النسبة الموزونة</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f2f5;
+        }
+        .navbar {
+            background-color: #333;
+            overflow: hidden;
+        }
+        .navbar a {
+            float: right;
+            display: block;
+            color: white;
+            text-align: center;
+            padding: 14px 16px;
+            text-decoration: none;
+        }
+        .navbar a:hover {
+            background-color: #ddd;
+            color: black;
+        }
+        .container {
+            width: 70%;
+            margin: auto;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 40px;
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        label {
+            display: block;
+            margin: 10px 0 5px;
+        }
+        input[type="number"] {
+            width: 80px;
+            padding: 5px;
+            text-align: center;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+            width: 100%;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: center;
+        }
+        .result {
+            font-weight: bold;
+            text-align: center;
+            font-size: 18px;
+            margin-top: 10px;
+        }
+        /* ألوان أقسام مختلفة */
+        #calculator { background-color: #e6f7ff; }
+        #universities { background-color: #fff0f5; }
+        #about-me { background-color: #f0fff0; }
+        canvas { margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+<!-- القائمة الرئيسية -->
+<div class="navbar">
+    <a href="#about-me">من أنا</a>
+    <a href="#universities">نبذة عن الجامعات</a>
+    <a href="#calculator">حساب النسبة الموزونة</a>
+    <a href="#home">الرئيسية</a>
+</div>
+
+<!-- قسم حساب النسبة الموزونة -->
+<div class="container" id="calculator">
+    <h2>حاسبة النسبة الموزونة للقبول الجامعي</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>الصف</th>
+                <th>النسبة المئوية</th>
+                <th>الوزن</th>
+                <th>النسبة الموزونة للصف</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>الصف الأول الثانوي</td>
+                <td><input type="number" id="first" oninput="calculateHighSchool()" placeholder="0-100"></td>
+                <td>20%</td>
+                <td id="weightedFirst">0</td>
+            </tr>
+            <tr>
+                <td>الصف الثاني الثانوي</td>
+                <td><input type="number" id="second" oninput="calculateHighSchool()" placeholder="0-100"></td>
+                <td>40%</td>
+                <td id="weightedSecond">0</td>
+            </tr>
+            <tr>
+                <td>الصف الثالث الثانوي</td>
+                <td><input type="number" id="third" oninput="calculateHighSchool()" placeholder="0-100"></td>
+                <td>40%</td>
+                <td id="weightedThird">0</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p>نسبة الثانوية العامة: <span id="highSchoolPercentage">0</span>%</p>
+
+    <label>درجة اختبار القدرات:</label>
+    <input type="number" id="qodrat" placeholder="0-100">
+
+    <label>درجة التحصيلي:</label>
+    <input type="number" id="tahseeli" placeholder="0-100">
+
+    <button onclick="calculateFinal()">حساب النسبة الموزونة النهائية</button>
+
+    <div class="result" id="finalResult"></div>
+    <canvas id="chart" width="400" height="200"></canvas>
+</div>
+
+<!-- قسم نبذة عن الجامعات -->
+<div class="container" id="universities">
+    <h2>نبذة عن الجامعات</h2>
+    <p>الجامعات في المملكة العربية السعودية تلعب دوراً مهماً في تطوير التعليم العالي وتنمية المهارات في مختلف التخصصات.</p>
+    
+    <h3>أهم الجامعات في المملكة العربية السعودية:</h3>
+    <ul>
+        <li>جامعة الملك عبدالعزيز (KAU) - جدة</li>
+        <li>جامعة الملك سعود (KSU) - الرياض</li>
+        <li>جامعة الأمير سلطان (PSU) - الرياض</li>
+        <li>جامعة الملك فهد للبترول والمعادن (KFUPM) - الظهران</li>
+        <li>جامعة أم القرى (UQU) - مكة المكرمة</li>
+        <li>جامعة الطائف (TAIFU) - الطائف</li>
+        <li>جامعة الملك فيصل (KFU) - الأحساء</li>
+        <li>جامعة جدة (UJ) - جدة</li>
+        <li>جامعة دار الحكمة (DHU) - جدة</li>
+        <li>جامعة الفيصل (FAYAL) - الرياض</li>
+    </ul>
+</div>
+
+<!-- قسم من أنا -->
+<div class="container" id="about-me">
+    <h2>من أنا</h2>
+    <p>مرحباً! أنا [محمد بن عبدالمحسن القريقري]، وأعمل معلماً [تخصص حاسب آلي]. بدأ هذا المشروع لتقديم محتوى تعليمي يسهل على الطلاب حساب النسبة الموزونة.</p>
+    
+    <h3>رؤيتي</h3>
+    <p>مساعدة الطلاب في اتخاذ قرارات أكاديمية أفضل من خلال أدوات تعليمية بسيطة وفعالة.</p>
+    
+    <h3>المهارات</h3>
+    <ul>
+        <li>تطوير البرمجيات التعليمية.</li>
+        <li>إعداد المحتوى الأكاديمي التفاعلي.</li>
+        <li>التخطيط الأكاديمي والإرشاد.</li>
+    </ul>
+</div>
+
+<!-- سكريبت الحسابات والرسم البياني -->
+<script>
+let chart; // لتخزين الرسم البياني
+
+function calculateHighSchool() {
+    let first = parseFloat(document.getElementById('first').value) || 0;
+    let second = parseFloat(document.getElementById('second').value) || 0;
+    let third = parseFloat(document.getElementById('third').value) || 0;
+
+    let weightedFirst = first * 0.2;
+    let weightedSecond = second * 0.4;
+    let weightedThird = third * 0.4;
+
+    document.getElementById('weightedFirst').innerText = weightedFirst.toFixed(2);
+    document.getElementById('weightedSecond').innerText = weightedSecond.toFixed(2);
+    document.getElementById('weightedThird').innerText = weightedThird.toFixed(2);
+
+    let highSchoolPercentage = weightedFirst + weightedSecond + weightedThird;
+    document.getElementById('highSchoolPercentage').innerText = highSchoolPercentage.toFixed(2);
+    return highSchoolPercentage;
+}
+
+function calculateFinal() {
+    let highSchool = calculateHighSchool();
+    let qodrat = parseFloat(document.getElementById('qodrat').value) || 0;
+    let tahseeli = parseFloat(document.getElementById('tahseeli').value) || 0;
+
+    if ([qodrat, tahseeli].some(x => x < 0 || x > 100)) {
+        document.getElementById('finalResult').innerText = "يرجى إدخال قيم صحيحة بين 0 و100.";
+        return;
+    }
+
+    let finalWeighted = (highSchool * 0.4) + (qodrat * 0.3) + (tahseeli * 0.3);
+    document.getElementById('finalResult').innerHTML = 
+        `النسبة الموزونة النهائية: ${finalWeighted.toFixed(2)}%`;
+
+    // تحديث الرسم البياني
+    const ctx = document.getElementById('chart').getContext('2d');
+    const data = {
+        labels: ['الثانوية العامة (40%)', 'اختبار القدرات (30%)', 'التحصيلي (30%)'],
+        datasets: [{
+            label: 'النسبة الموزونة لكل عنصر',
+            data: [(highSchool*0.4).toFixed(2), (qodrat*0.3).toFixed(2), (tahseeli*0.3).toFixed(2)],
+            backgroundColor: ['#4CAF50','#FF9800','#2196F3']
+        }]
+    };
+    const options = {
+        scales: { y: { beginAtZero: true, max: 100 } }
+    };
+
+    if(chart) chart.destroy(); // مسح الرسم السابق
+    chart = new Chart(ctx, { type: 'bar', data: data, options: options });
+}
+</script>
+
+</body>
+</html>
